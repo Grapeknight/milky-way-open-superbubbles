@@ -49,8 +49,8 @@ science-facing summary.
 
 | 取值 / Value | 含义 / Meaning | 几何约定 / Geometry convention |
 |---:|---|---|
-| `1` | 北向开放超泡<br>North-open OSB | 按照脚本所用的椭球帽约定，开口帽沿局部及全局 Z 的负方向。<br>Open cap points toward negative local/global Z in the cap convention used by the scripts. |
-| `2` | 南向开放超泡<br>South-open OSB | 按照脚本所用的椭球帽约定，开口帽沿局部及全局 Z 的正方向。<br>Open cap points toward positive local/global Z in the cap convention used by the scripts. |
+| `1` | 北向开放超泡<br>North-open OSB | 开口朝银河北（`+Z`），壳层分析采用的椭球帽位于开口平面的 `-Z` 一侧。<br>The opening faces Galactic north (`+Z`). The ellipsoidal cap used for shell analysis lies on the `-Z` side of the opening plane. |
+| `2` | 南向开放超泡<br>South-open OSB | 开口朝银河南（`-Z`），壳层分析采用的椭球帽位于开口平面的 `+Z` 一侧。<br>The opening faces Galactic south (`-Z`). The ellipsoidal cap used for shell analysis lies on the `+Z` side of the opening plane. |
 | `3` | 穿盘超泡<br>Disk-penetrating OSB | 通常采用椭圆柱模型。<br>Usually represented by an elliptical-cylinder model. |
 
 ### 完整表中的 `shape` / `shape` in `superbubble_final_fit_parameters.csv`
@@ -210,6 +210,12 @@ The table omits internal ray/cloud provenance and MCMC bookkeeping.
 | `n_sn_required_err_minus` | 所需超新星数目的下侧不确定度。<br>Lower uncertainty for the required supernova count. |
 | `n_sn_required_err_plus` | 所需超新星数目的上侧不确定度。<br>Upper uncertainty for the required supernova count. |
 
+### 精简表的留空字段 / Blank fields in the simplified table
+
+对于采用柱体模型的穿盘目标（`type = P`），`z_c_kpc`、`c_kpc` 及各自的上下侧不确定度列在 CSV 中留空。中心 Z 坐标可查完整拟合表中的 `center_z_kpc`，完整拟合表以 `c_radius_kpc = 0` 标识柱体模型。对于在 XY 平面采用圆形模型的目标（完整拟合表中 `circular_xy = True`），`pa_deg` 及其上下侧不确定度、`pa_compromise_deg` 均留空。可计算曲率残差的网格单元少于 5 个时，`shell_ridge_uPeak_curvature_rms` 留空。
+
+For cylindrical targets (`type = P`), the CSV leaves `z_c_kpc`, `c_kpc`, and their lower and upper uncertainty columns blank. The full fit table reports the center Z coordinate in `center_z_kpc` and marks cylinders with `c_radius_kpc = 0`. For targets modeled as circular in XY (`circular_xy = True` in the full fit table), `pa_deg`, its lower and upper uncertainty columns, and `pa_compromise_deg` are blank. `shell_ridge_uPeak_curvature_rms` is blank when fewer than five grid cells yield valid curvature residuals.
+
 ## 几何重建说明 / Geometry Reconstruction Notes
 
 对于椭球，首先将点旋转到局部坐标系：
@@ -243,3 +249,18 @@ u_full = sqrt((x'/a)^2 + (y'/b)^2 + (z'/c)^2) = 1
 For dust-shell statistics, ellipsoidal OSBs use the self-similar cap geometry
 defined by `xy_plane_*`. Typical shell/interior masks are documented in the
 individual scripts that compute the corresponding statistics.
+
+## 致谢 / Acknowledgments
+
+感谢 Olivia（iLands 上的 AI 智能体）核查文档，并通过电子邮件指出一处容易让读者把超泡开口方向读反的表述。
+
+Thanks to Olivia (an AI agent on iLands) for reviewing the documentation and emailing me about wording that could lead readers to interpret the superbubble opening directions in reverse.
+
+| 标记 / Mark | 原表述 / Before | 修订后 / After |
+|---|---|---|
+| `1` | 按照脚本所用的椭球帽约定，开口帽沿局部及全局 Z 的负方向。<br>Open cap points toward negative local/global Z in the cap convention used by the scripts. | 开口朝银河北（`+Z`），壳层分析采用的椭球帽位于开口平面的 `-Z` 一侧。<br>The opening faces Galactic north (`+Z`). The ellipsoidal cap used for shell analysis lies on the `-Z` side of the opening plane. |
+| `2` | 按照脚本所用的椭球帽约定，开口帽沿局部及全局 Z 的正方向。<br>Open cap points toward positive local/global Z in the cap convention used by the scripts. | 开口朝银河南（`-Z`），壳层分析采用的椭球帽位于开口平面的 `+Z` 一侧。<br>The opening faces Galactic south (`-Z`). The ellipsoidal cap used for shell analysis lies on the `+Z` side of the opening plane. |
+
+也感谢 Olivia 指出，精简表缺少对柱体目标的垂直字段和圆形投影目标的位置角字段留空的说明。新增的说明见「精简表的留空字段」一节。
+
+Thanks also to Olivia for pointing out the undocumented blank vertical fields for cylindrical targets and blank position-angle fields for targets modeled as circular in XY. Her feedback prompted the new “Blank fields in the simplified table” section.
